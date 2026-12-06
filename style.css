@@ -21,7 +21,9 @@ body {
 }
 
 .main-body {
-    max-width: 50%;
+    box-sizing: border-box;
+    max-width: 760px;
+    width: 50%;
     border-radius: 10px;
     background-color: #fff;
     text-align: center;
@@ -29,22 +31,16 @@ body {
     padding: 20px;
 }
 
-.circle {
-    /* position: relativ    e; */
-    border-radius: 100%;
-    /* z-index: 8; */
-}
-
 .circle-1 {
+    border-radius: 100%;
     background-color: rgb(145, 98, 150);
-    /* top: 0;
-    left: 0; */
     transform: translate(-30%, -70%);
     width: 120px;
     height: 120px;
 }
 
 .circle-2 {
+    border-radius: 100%;
     background-color: rgb(103, 157, 194);
     transform: translate(50%, 50%);
     width: 150px;
@@ -54,6 +50,7 @@ body {
 .header {
     /* background-color: blueviolet; */
     padding: 0 0 20px 0;
+    width: 100%;
     /* overflow: auto; */
 }
 
@@ -113,7 +110,7 @@ body {
 
 .cards {
     display: grid;
-    grid-template-columns: repeat(4, 170px);
+    grid-template-columns: repeat(4, 1fr);
     justify-content: center;
     column-gap: 10px;
     row-gap: 10px;
@@ -121,18 +118,41 @@ body {
 }
 
 .card {
-    border-radius: 10px;
-    box-sizing: border-box;
-    width: 170px;
-    height: 170px;
+    background: radial-gradient(circle at 25% 25%, rgba(180, 145, 255, 0.5), transparent 25%),
+        linear-gradient(135deg, #8065F5 0%, #6479F5 55%, #4389F4 100%);
+    border-radius: 15px;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
     overflow: hidden;
+    box-shadow: 0 4px 8px rgba(75, 65, 190, 0.35);
+    transition: transform 100ms;
 }
 
 .card img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    opacity: 1;
+    transform: rotateY(90deg);
+    transition: transform 0.8s, opacity 0.4s;
 }
+
+.card:hover {
+    transform: rotate(2deg);
+    transition: transform 100ms;
+}
+
+.card:active img {
+    opacity: 1;
+    transform: rotateY(0deg);
+    transition: transform 0.8s, opacity 0.4s;
+}
+
+/* .card:active {
+    transform: rotateY(0);
+    transition: 1000ms;
+} */
 
 .submit-btn {
     padding: 20px 40px;
@@ -173,144 +193,4 @@ body {
 
 .call-out ol>li {
     padding-top: 10px;
-}
-
-
-/* Laptops */
-@media (max-width: 1500px) {
-    .main-body {
-        max-width: 760px;
-        width: 80%;
-        box-sizing: border-box;
-    }
-
-    .cards {
-        grid-template-columns: repeat(4, 1fr);
-    }
-
-    .card {
-        width: 100%;
-        height: auto;
-        aspect-ratio: 1 / 1;
-    }
-
-    .circle-1 {
-        width: 90px;
-        height: 90px;
-    }
-
-    .circle-2 {
-        width: 110px;
-        height: 110px;
-    }
-}
-
-/* Tablets */
-@media (max-width: 768px) {
-    .body {
-        padding: 15px;
-        justify-content: center;
-    }
-
-    .circle {
-        display: none;
-    }
-
-    .main-body {
-        max-width: 100%;
-        width: 100%;
-        padding: 16px;
-        box-sizing: border-box;
-    }
-
-    .header ul {
-        gap: 10px;
-    }
-
-    .header ul>li {
-        width: auto;
-        flex: 1;
-        height: auto;
-        padding: 10px 8px;
-    }
-
-    .cards {
-        grid-template-columns: repeat(4, 1fr);
-        column-gap: 8px;
-        row-gap: 8px;
-    }
-
-    .card {
-        width: 100%;
-        height: auto;
-        aspect-ratio: 1 / 1;
-    }
-
-    .call-out {
-        width: 100%;
-        box-sizing: border-box;
-        padding: 12px 16px;
-    }
-}
-
-/* Mobile phones */
-@media (max-width: 480px) {
-    .body {
-        padding: 10px;
-    }
-
-    .main-body {
-        padding: 12px;
-        border-radius: 8px;
-    }
-
-    .header {
-        padding-bottom: 14px;
-    }
-
-    .header h1 {
-        font-size: 1.6rem;
-        margin: 0 0 6px;
-    }
-
-    .header ul {
-        gap: 6px;
-    }
-
-    .header ul>li {
-        padding: 8px 4px;
-        border-radius: 8px;
-    }
-
-    .header ul>li>h4 {
-        font-size: 0.75rem;
-        padding: 2px 0;
-    }
-
-    .header ul>li>p {
-        font-size: 0.9rem;
-    }
-
-    .cards {
-        grid-template-columns: repeat(4, 1fr);
-        column-gap: 6px;
-        row-gap: 6px;
-    }
-
-    .card {
-        border-radius: 6px;
-    }
-
-    .submit-btn {
-        width: 100%;
-        padding: 14px 20px;
-        margin-top: 24px;
-        border-radius: 12px;
-    }
-
-    .call-out {
-        padding: 10px 12px;
-        border-radius: 12px;
-        font-size: 0.9rem;
-    }
 }

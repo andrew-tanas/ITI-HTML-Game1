@@ -1,0 +1,28 @@
+@media (max-width: 1500px) {
+    .main-body {
+        width: 80%;
+    }
+}
+
+@media (max-width: 950px) {
+
+    .circle {
+        display: none;
+    }
+
+    .main-body {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .header ul {
+        gap: 10px;
+    }
+
+    .header ul>li {
+        width: auto;
+        flex: 1;
+        height: auto;
+        padding: 10px 8px;
+    }
+}
